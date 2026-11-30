@@ -89,7 +89,7 @@
     "max_fwd" : 90,
     "ff" : 0.4,
     "k_face" : 2.0,
-    "max_rot" : 90,
+    "max_rot" : 120,
     "tol" : 10,
     "face_tol" : 10,
     "timeout" : 8
