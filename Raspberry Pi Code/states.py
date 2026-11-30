@@ -4,10 +4,6 @@ from robot_state import rs # shared live data: rs.found_ball, rs.ball_x, rs.angl
 import calibration as cal # tuning numbers from calibration.json
 import time
 
-# NOTE: do NOT import philfixeverything here (circular import).
-# The main file passes itself in as `robot`. Use self.r.<function>() for hardware
-# functions (process_frame, send_command, drive_update, ...) and self.r.ser for serial.
-
 """The state machine states are outlined as:
 States:
 # -2: Defense mode. switch to 1 when we find the ball
@@ -365,9 +361,9 @@ class State_Machine():
         This will drive forward for a set amount of time to hit the ball and then stop
         """
         if time.time() - self.state_start_time > cal.PK_TIME:
-            print("PK: done -> search")
-            rs.pk_state = 0 # main loop stops calling PK
-            self.set_state(0)
+            print("PK: done -> STOP")
+            self.r.send_command(0, 0, 0)
+            self.r.drive_update()
             return
         self.r.send_command(cal.PK_SPEED, 0, 0)
         self.r.drive_update()
