@@ -52,6 +52,8 @@ BALL_SIZE = CAL["ball_distance"]["ball_size"]
 # ---- escaping ir ----
 ESCAPE_SPEED = CAL["escape"]["escape_speed"]
 ESCAPE_TIME = CAL["escape"]["escape_time"]
+ESCAPE_K_HEAD = CAL["escape"]["k_head"]
+ESCAPE_MAX_ROT = CAL["escape"]["max_rot"]
 
 # ---- camera ----
 CAM_PAN_SIGN = CAL["camera"]["pan_sign"]

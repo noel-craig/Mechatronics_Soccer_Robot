@@ -43,6 +43,7 @@ class State_Machine():
         self.state_start_time = time.time() # used for timeouts in states
         self.escape_until = 0 # IR sensor
         self.escape_angle = 0 # IR sensor
+        self.escape_heading = 0 # IR sensor
         self.phase = "look" # split the states into different phases.  Always start each state with "look" so we can recognize what's going on before an action is taken
         self.phase_start = time.time() # start timer at the beginning of the phase
         self.steps = 0 # different phases use number of steps for timeouts.  resets for each state start
@@ -90,13 +91,18 @@ class State_Machine():
                 self.r.drive_update()
                 return True
             self.escape_angle = np.degrees(np.arctan2(left_push, forward_push)) # calculates angle to escape.  Takes in consideration if two sensors are triggered at the same time
+            self.escape_heading = wrap_180(self.escape_angle + rs.angle_z)
+
             self.escape_until = now + cal.ESCAPE_TIME # set how long we want to run away from the white line
             if not already_escaping: # first tick of IR triggered
                 print(f"ESCAPE {self.escape_angle:.0f}")
 
         if now < self.escape_until:
             # still escaping: slide away, no rotation
-            self.r.send_command(cal.ESCAPE_SPEED, self.escape_angle, 0)
+            move_angle = wrap_180(self.escape_heading - rs.angle_z)
+            goal_err = wrap_180(rs.goal_heading - rs.angle_z)
+            rot = clamp(cal.ESCAPE_K_HEAD * goal_err, -cal.ESCAPE_MAX_ROT, cal.ESCAPE_MAX_ROT)
+            self.r.send_command(cal.ESCAPE_SPEED, move_angle, rot)
             self.r.drive_update()
             return True
 
