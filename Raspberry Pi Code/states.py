@@ -35,7 +35,7 @@ class State_Machine():
     def __init__(self, robot, state_number = -1):
         self.r = robot # the main philfixeverything module
         self.number = state_number # state number (defaults to init)
-        self.spin_dir = random.choice([-90, 90]) # random left or right direction might still be too fast
+        self.spin_dir = random.choice([-90, 90]) # random left or right direction
         self.speed = 0 # start with speed = 0
         self.angle = 0 # start with angle = 0
         self.rotation = 0 # start with rotation speed = 0
