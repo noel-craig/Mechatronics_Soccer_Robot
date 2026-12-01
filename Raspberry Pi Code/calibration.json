@@ -53,8 +53,8 @@
   },
 
   "init" : {
-    "settle": 0.2,
-    "look_time": 0.2,
+    "settle": 0.1,
+    "look_time": 0.01,
     "step_deg": 30,
     "max_steps": 14,
     "timeout": 15
