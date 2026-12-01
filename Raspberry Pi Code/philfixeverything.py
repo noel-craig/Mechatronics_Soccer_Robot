@@ -62,6 +62,7 @@ def initialize():
     GPIO.setup(goal_switch, GPIO.IN, pull_up_down = GPIO.PUD_UP)
     GPIO.setup(pk_switch, GPIO.IN, pull_up_down = GPIO.PUD_DOWN)
     init_servos() # initialize camera servos
+    time.sleep(0.1)
     rs.goal_state = update_goal_state()
     rs.pk_state = update_PK_state()
     picam.start()
