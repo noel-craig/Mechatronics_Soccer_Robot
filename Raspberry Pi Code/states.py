@@ -446,6 +446,7 @@ class State_Machine():
         """
         if not(rs.found_green_goal and rs.found_purple_goal):
             return None
+        print("found bof gols")
         g = self.bearing_to(rs.green_x)
         pu = self.bearing_to(rs.purple_x)
         sep = wrap_180(pu - g)  # + = purple is left of green
