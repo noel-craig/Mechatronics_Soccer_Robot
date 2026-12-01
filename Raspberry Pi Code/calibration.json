@@ -19,7 +19,7 @@
   "defense": {
     "speed": 150,
     "k_head": 2.0,
-    "max_rot": 80,
+    "max_rot": 120,
     "sep_deg": 30,
     "backup_time": 3.0,
     "look_time": 1.0,
@@ -35,15 +35,15 @@
 
   "escape" : {
     "escape_speed": 120,
-    "escape_time" : 0.3,
+    "escape_time" : 0.4,
     "k_head" : 0.5,
     "max_rot": 120
   },
 
   "turn" : {
     "k": 1.5,
-    "max_rot": 150,
-    "min_rot": 90,
+    "max_rot": 170,
+    "min_rot": 110,
     "tol": 5
   },
 
@@ -53,16 +53,16 @@
   },
 
   "init" : {
-    "settle": 0.1,
+    "settle": 0.5,
     "look_time": 0.01,
-    "step_deg": 30,
+    "step_deg": 45,
     "max_steps": 14,
     "timeout": 15
   },
 
   "search":{
     "settle": 0.25,
-    "look_time": 0.3,
+    "look_time": 0.1,
     "step_deg": 45,
     "max_steps": 8,
     "memory": 2.0,
@@ -71,42 +71,42 @@
 
   "approach":{
     "speed": 150,
-    "min_speed": 90,
-    "slow_ft": 2.0,
-    "stop_ft": 1.0,
+    "min_speed": 110,
+    "slow_ft": 3.5,
+    "stop_ft": 2,
     "k_rot": 2.0,
-    "max_rot": 120,
+    "max_rot": 140,
     "turn_only_deg": 30,
     "lost_time": 0.5
   },
 
   "get_behind" : {
-    "radius_ft" : 1.5,
-    "strafe_speed" : 130,
-    "min_strafe" : 100,
-    "k_orbit" : 4.0,
+    "radius_ft" : 2,
+    "strafe_speed" : 150,
+    "min_strafe" : 130,
+    "k_orbit" : 1.0,
     "k_dist" : 120,
-    "max_fwd" : 120,
-    "ff" : 0.4,
+    "max_fwd" : 100,
+    "ff" : 1,
     "k_face" : 2.0,
     "max_rot" : 120,
     "tol" : 10,
     "face_tol" : 10,
-    "timeout" : 8
+    "timeout" : 10
   },
 
   "attack" : {
     "speed": 200,
     "k_head": 2.0,
-    "max_rot": 120,
+    "max_rot": 150,
     "k_strafe": 4.0,
-    "max_strafe": 100,
+    "max_strafe": 150,
     "realign_deg": 25,
     "lost_time": 0.5,
     "blind_ft": 1.2,
     "blind_time": 1.5,
     "goal_blend": 0.3,
-    "timeout": 3
+    "timeout": 2
   },
 
   "pk" : {

@@ -1,0 +1,116 @@
+{
+  "_comment": "Tuning values loaded once at startup by calibration.py. HSV is OpenCV scale: H 0-179, S 0-255, V 0-255. Restart the program after editing.",
+
+  "hsv": {
+    "ball_red_low":  {"lower": [0, 150, 100],   "upper": [5, 255, 255]},
+    "ball_red_high": {"lower": [170, 150, 100], "upper": [180, 255, 255]},
+    "hat_yellow":    {"lower": [25, 150, 100],  "upper": [40, 255, 255]},
+    "hat_orange":    {"lower": [9, 229, 160],   "upper": [15, 255, 230]},
+    "goal_green":    {"lower": [41, 49, 149],   "upper": [86, 255, 255]},
+    "goal_purple":   {"lower": [115, 134, 71], "upper": [168, 255, 219]}
+  },
+
+  "min_area": {
+    "ball": 150,
+    "hat": 140,
+    "goal": 37
+  },
+
+  "defense": {
+    "speed": 150,
+    "k_head": 2.0,
+    "max_rot": 120,
+    "sep_deg": 30,
+    "backup_time": 3.0,
+    "look_time": 1.0,
+    "sweep_deg": 40
+  },
+
+  "ball_distance": {
+    "_comment": "distance_ft = k / sqrt(ball area px). Closer than close_ft the ball fills the view so we drive straight.",
+    "k": 127,
+    "close_ft": 1,
+    "ball_size": 7
+  },
+
+  "escape" : {
+    "escape_speed": 120,
+    "escape_time" : 0.4,
+    "k_head" : 0.5,
+    "max_rot": 120
+  },
+
+  "turn" : {
+    "k": 1.5,
+    "max_rot": 170,
+    "min_rot": 110,
+    "tol": 5
+  },
+
+  "camera" : {
+    "deg_per_px": 0.195,
+    "pan_sign": 1
+  },
+
+  "init" : {
+    "settle": 0.5,
+    "look_time": 0.01,
+    "step_deg": 45,
+    "max_steps": 14,
+    "timeout": 15
+  },
+
+  "search":{
+    "settle": 0.25,
+    "look_time": 0.1,
+    "step_deg": 45,
+    "max_steps": 8,
+    "memory": 2.0,
+    "confirm_frames": 2
+  },
+
+  "approach":{
+    "speed": 130,
+    "min_speed": 110,
+    "slow_ft": 3.5,
+    "stop_ft": 2,
+    "k_rot": 4.0,
+    "max_rot": 140,
+    "turn_only_deg": 30,
+    "lost_time": 0.5
+  },
+
+  "get_behind" : {
+    "radius_ft" : 2,
+    "strafe_speed" : 150,
+    "min_strafe" : 130,
+    "k_orbit" : 1.0,
+    "k_dist" : 120,
+    "max_fwd" : 100,
+    "ff" : 1,
+    "k_face" : 2.0,
+    "max_rot" : 120,
+    "tol" : 10,
+    "face_tol" : 10,
+    "timeout" : 10
+  },
+
+  "attack" : {
+    "speed": 200,
+    "k_head": 2.0,
+    "max_rot": 150,
+    "k_strafe": 4.0,
+    "max_strafe": 150,
+    "realign_deg": 25,
+    "lost_time": 0.5,
+    "blind_ft": 1.2,
+    "blind_time": 1.5,
+    "goal_blend": 0.3,
+    "timeout": 2
+  },
+
+  "pk" : {
+    "speed": 200,
+    "time": 2
+  }
+}
