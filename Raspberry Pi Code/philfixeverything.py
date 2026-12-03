@@ -373,7 +373,7 @@ def keyboard_listener():
     while not shutting_down:
         cmd = input().strip().lower()
         if cmd in ('r', 'i'):
-            rs.key_command = cmd
+            rs.key_cmd = cmd
 
 
 # main:
