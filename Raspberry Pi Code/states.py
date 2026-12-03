@@ -232,14 +232,6 @@ class State_Machine():
               self._set_phase("face")
               return
             # wrong goal: ignore it and keep looking
-# =========================== TAKE THIS OUT ONCE I HAVE A GOAL TO LOOK AT =======
-            # self.r.process_frame(["ball"])
-            # if rs.found_ball:
-            #     rs.goal_heading = self.bearing_to(rs.ball_x)
-            #     print(f"init: (ball test) heading {rs.goal_heading:.1f}")
-            #     self._set_phase("face")
-            #     return
-# ===============================================================================
             
             # looked long enough without finding it -> turn another step (or give up)
             if now - self.phase_start > cal.INIT_SETTLE + cal.INIT_LOOK_TIME:

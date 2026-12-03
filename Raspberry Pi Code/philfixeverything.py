@@ -272,11 +272,20 @@ def state_machine():
     # 3ft ~ r = 62px
     # 3.5 ~ r = 56 px
     # 4ft ~ r = 47px
-    print(f"spin dir is {state.spin_dir}")
+    # print(f"spin dir is {state.spin_dir}")
 
     while not shutting_down:
         # run imu for gyro heading (updates rs.angle_z)
         imu_thingy_for_stuff()
+        if rs.key_cmd == 'r':
+            rs.angle_z = 0
+            print("heading reset to 0")
+        elif rs.key_cmd == 'i':
+            state.escape_until = 0
+            state.set_state(-1)
+            rs.angle_z = 0
+            print("reset to init state and heading = 0")
+        rs.key_cmd = None
         IR_sensor_read()
 
         if state.check_escape():
@@ -360,6 +369,12 @@ def calibrate_gyro():
     prev_time = time.time()
     rs.angle_z = 0
 
+def keyboard_listener():
+    while not shutting_down:
+        cmd = input().strip().lower()
+        if cmd in ('r', 'i'):
+            rs.key_command = cmd
+
 
 # main:
 def main():
@@ -367,11 +382,9 @@ def main():
     initialize()
     state.state_start_time = time.time()
     state.phase_start = time.time()
-    # TODO start the threads
-    # TODo: prioritize and shit
-    # hard code state for testing 
     state.number = -1
     try:
+        threading.Thread(target=keyboard_listener, daemon = True).start()
         state_machine()
         while True:
             time.sleep(0.5)
@@ -384,6 +397,5 @@ def main():
         cv2.destroyAllWindows()
         ser.close()
         GPIO.cleanup()
-    # TODO: JOIN ALL ThrEADS
 
 if __name__ == "__main__": main()
