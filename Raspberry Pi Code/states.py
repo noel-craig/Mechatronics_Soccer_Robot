@@ -52,11 +52,11 @@ class State_Machine():
         self.ball_seen_count = 0 # records number of ticks the ball is seen for to help avoid blurry image capture ruining a state
         self.orbit_dir = 1 # +1 = orbit CCW (strafe right), -1 = orbit CW (strafe left)
 
-    def set_state(self, new_number):
+    def set_state(self, new_number, force = False):
         """
         Used to handoff state transitions.  Resets values at the beginning of the state start.
         """
-        if new_number == self.number:
+        if new_number == self.number and not force:
             return # avoid time spent on this if still in same state
         print(f"STATE {self.number} -> {new_number}")
         self.phase = "look"

@@ -282,7 +282,7 @@ def state_machine():
             print("heading reset to 0")
         elif rs.key_cmd == 'i':
             state.escape_until = 0
-            state.set_state(-1)
+            state.set_state(-1, force = True)
             rs.angle_z = 0
             print("reset to init state and heading = 0")
         rs.key_cmd = None
